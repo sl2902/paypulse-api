@@ -11,7 +11,7 @@ async def process_checkout(payload: Dict[str, Any]):
 
     # Unsafe assumption: calling string methods directly on a potential None value
     discount_code = metadata.get("discount_code")
-    formatted_code = discount_code.upper()  # FAILS HERE: AttributeError when discount_code is None
+    formatted_code = discount_code.upper() if discount_code else None  # FAILS HERE: AttributeError when discount_code is None
     
     return {
         "status": "success",
