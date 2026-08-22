@@ -11,14 +11,13 @@ INVOICE_DB: Dict[int, Dict[str, Any]] = {
 
 @router.post("/lookup")
 async def lookup_invoice(payload: Dict[str, Any]):
-    # BUG 2: Unsafely passes raw `invoice_id` string directly into a strict integer operation.
-    # TypeError: can only concatenate str (not "int") to str
+    # Safely handle raw `invoice_id` whether it is a string or an integer.
     
     raw_id = payload.get("invoice_id")
     
     # Internal business rule: calculate penalty offset on numerical ID
-    # Unsafe operation: Attempts direct arithmetic with raw string ID from payload
-    calculated_batch_id = raw_id + 1  # FAILS HERE: TypeError when raw_id is string ("1001")
+    # Safe operation: Convert raw string/int ID to integer before performing arithmetic
+    calculated_batch_id = int(raw_id) + 1
     
     invoice = INVOICE_DB.get(calculated_batch_id)
     
