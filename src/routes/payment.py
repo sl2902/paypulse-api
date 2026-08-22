@@ -5,13 +5,12 @@ router = APIRouter(prefix="/payments", tags=["payments"])
 
 @router.post("/checkout")
 async def process_checkout(payload: Dict[str, Any]):
-   # BUG 1: Assumes 'discount_code' is always a valid string when 'user_metadata' is provided.
-    # Crashes when a customer checks out without a discount code (discount_code is None/omitted).
-    metadata = payload.get("user_metadata", {})
+    # Safely handle user_metadata being missing or None
+    metadata = payload.get("user_metadata") or {}
 
-    # Unsafe assumption: calling string methods directly on a potential None value
+    # Safely handle discount_code being missing or None
     discount_code = metadata.get("discount_code")
-    formatted_code = discount_code.upper()  # FAILS HERE: AttributeError when discount_code is None
+    formatted_code = discount_code.upper() if discount_code is not None else None
     
     return {
         "status": "success",
