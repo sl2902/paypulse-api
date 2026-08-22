@@ -18,7 +18,7 @@ async def lookup_invoice(payload: Dict[str, Any]):
     
     # Internal business rule: calculate penalty offset on numerical ID
     # Unsafe operation: Attempts direct arithmetic with raw string ID from payload
-    calculated_batch_id = raw_id + 1  # FAILS HERE: TypeError when raw_id is string ("1001")
+    calculated_batch_id = int(raw_id) + 1
     
     invoice = INVOICE_DB.get(calculated_batch_id)
     
