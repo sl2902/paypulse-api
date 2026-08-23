@@ -17,6 +17,8 @@ crash_payload = {
     "file": "src/routes/payment.py",
     "error_type": "AttributeError",
     "message": "'NoneType' object has no attribute 'upper'",
+    "repo_url": "https://github.com/sl2902/paypulse-api.git",
+    "repo_name": "sl2902/paypulse-api",
     "stack_trace": (
         "File 'src/routes/payment.py', line 14, in process_checkout\n"
         "  formatted_code = discount_code.upper()\n"

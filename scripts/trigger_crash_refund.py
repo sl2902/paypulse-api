@@ -17,6 +17,8 @@ crash_payload = {
     "file": "src/routes/refund.py",
     "error_type": "IndexError",
     "message": "list index out of range",
+    "repo_url": "https://github.com/sl2902/paypulse-api.git",
+    "repo_name": "sl2902/paypulse-api",
     "stack_trace": (
         "File 'src/routes/refund.py', line 21, in process_batch_refunds\n"
         "  item = items[i]\n"

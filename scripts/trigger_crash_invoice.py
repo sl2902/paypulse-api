@@ -17,6 +17,8 @@ crash_payload = {
     "file": "src/routes/invoice.py",
     "error_type": "TypeError",
     "message": "can only concatenate str (not \"int\") to str",
+    "repo_url": "https://github.com/sl2902/paypulse-api.git",
+    "repo_name": "sl2902/paypulse-api", 
     "stack_trace": (
         "File 'src/routes/invoice.py', line 19, in lookup_invoice\n"
         "  calculated_batch_id = raw_id + 1000\n"
