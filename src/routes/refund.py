@@ -18,6 +18,9 @@ async def process_batch_refunds(payload: Dict[str, Any]):
     
     # Iterates up to `max_limit`. If max_limit > len(items), causes IndexError on items[i]
     for i in range(0, max_limit):  # FAILS HERE when max_limit > len(items)
+        if i >= len(items):
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="max_limit cannot exceed the number of items")
         item = items[i]
         processed_total += item.get("amount", 0.0)
         
